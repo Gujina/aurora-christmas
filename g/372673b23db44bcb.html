@@ -22929,6 +22929,7 @@ function hg() {
 function vg({ currentHand: y, onStatus: E }) {
   const DBG = /[?&]debug/.test(location.search), O = Y.useRef(null), o = Y.useRef(null), z = Y.useRef(null), [A, M] = Y.useState(false), [C, D2] = Y.useState("loading"), [$, j] = Y.useState(0);
   Y.useEffect(() => {
+    if (!A) { y.current = wc2; return; }
     let R, W, k, I, q = false, F = false, et = false, Ct = -1;
     const Yt2 = og(), rt = O.current, _t = o.current, U = _t.getContext("2d"), w = (X) => {
       q || (D2(X), E(X));
@@ -23008,7 +23009,7 @@ function vg({ currentHand: y, onStatus: E }) {
     return Vt(), () => {
       q = true, clearTimeout(I), clearInterval(k), vt(), P(), y.current = wc2;
     };
-  }, [y, E, $]);
+  }, [y, E, $, A]);
   const S = { loading: "\u624B\u52BF\u5F15\u64CE\u52A0\u8F7D\u4E2D \xB7 \u9996\u6B21\u7EA6 15 \u79D2", ready: "\u624B\u52BF\u8BC6\u522B\u4E2D", error: dg ? "\u8BF7\u7528\u7CFB\u7EDF\u6D4F\u89C8\u5668\u6253\u5F00" : "\u52A0\u8F7D\u5931\u8D25\uFF0C\u70B9\u51FB\u91CD\u8BD5", local: "\u9700\u7F51\u5740\u8BBF\u95EE" }[C];
   return s.jsxs(s.Fragment, { children: [s.jsx("span", { className: "hand-cursor", ref: z, "aria-hidden": "true" }), s.jsxs("aside", { className: "hand-preview", "aria-label": "\u624B\u52BF\u6444\u50CF\u5934", children: [s.jsxs("div", { className: "camera-feed", hidden: !A, children: [s.jsx("video", { ref: O, muted: true, autoPlay: true, playsInline: true }), s.jsx("canvas", { ref: o }), s.jsx("span", { className: "camera-message " + C, children: S })] }), s.jsxs("button", { type: "button", className: "camera-toggle", onClick: () => M((R) => !R), "aria-expanded": A, children: [s.jsx(sy, { size: 14 }), A ? "\u6536\u8D77\u753B\u9762" : "\u5C55\u5F00\u753B\u9762", A ? s.jsx(my, { size: 13 }) : s.jsx(gy, { size: 13 })] }), C === "error" && s.jsx("button", { type: "button", className: "camera-retry", onClick: () => {
     D2("loading"), j((R) => R + 1);
