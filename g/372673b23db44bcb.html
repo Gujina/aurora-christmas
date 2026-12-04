@@ -22927,7 +22927,7 @@ function hg() {
   })), Zc2;
 }
 function vg({ currentHand: y, onStatus: E }) {
-  const DBG = /[?&]debug/.test(location.search), O = Y.useRef(null), o = Y.useRef(null), z = Y.useRef(null), [A, M] = Y.useState(true), [C, D2] = Y.useState("loading"), [$, j] = Y.useState(0);
+  const DBG = /[?&]debug/.test(location.search), O = Y.useRef(null), o = Y.useRef(null), z = Y.useRef(null), [A, M] = Y.useState(false), [C, D2] = Y.useState("loading"), [$, j] = Y.useState(0);
   Y.useEffect(() => {
     let R, W, k, I, q = false, F = false, et = false, Ct = -1;
     const Yt2 = og(), rt = O.current, _t = o.current, U = _t.getContext("2d"), w = (X) => {
@@ -22979,7 +22979,7 @@ function vg({ currentHand: y, onStatus: E }) {
         if (rt.srcObject = R, I = setTimeout(() => {
           !et && !q && dt();
         }, mg), await Promise.all([hg(), rt.play()]), q || et) return;
-        W = new window.Hands({ locateFile: (N) => Y1(N) }), W.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.54, minTrackingConfidence: 0.5 }), W.onResults(yt), F = true;
+        W = new window.Hands({ locateFile: (N) => Y1(N) }), W.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.4, minTrackingConfidence: 0.38 }), W.onResults(yt), F = true;
         try {
           await W.initialize();
         } finally {
@@ -23000,7 +23000,7 @@ function vg({ currentHand: y, onStatus: E }) {
               F = false, (q || !rt.srcObject) && P();
             }
           }
-        }, 75);
+        }, 60);
       } catch {
         !et && !q && dt();
       }
@@ -23010,7 +23010,7 @@ function vg({ currentHand: y, onStatus: E }) {
     };
   }, [y, E, $]);
   const S = { loading: "\u624B\u52BF\u5F15\u64CE\u52A0\u8F7D\u4E2D \xB7 \u9996\u6B21\u7EA6 15 \u79D2", ready: "\u624B\u52BF\u8BC6\u522B\u4E2D", error: dg ? "\u8BF7\u7528\u7CFB\u7EDF\u6D4F\u89C8\u5668\u6253\u5F00" : "\u52A0\u8F7D\u5931\u8D25\uFF0C\u70B9\u51FB\u91CD\u8BD5", local: "\u9700\u7F51\u5740\u8BBF\u95EE" }[C];
-  return s.jsxs(s.Fragment, { children: [s.jsx("span", { className: "hand-cursor", ref: z, "aria-hidden": "true" }), s.jsxs("aside", { className: "hand-preview", "aria-label": "\u624B\u52BF\u6444\u50CF\u5934", children: [s.jsxs("div", { className: "camera-feed", hidden: !A, children: [s.jsx("video", { ref: O, muted: true, autoPlay: true, playsInline: true }), s.jsx("canvas", { ref: o }), s.jsx("span", { className: "camera-message " + C, children: S })] }), s.jsxs("button", { type: "button", className: "camera-toggle", onClick: () => M((R) => !R), "aria-expanded": A, children: [s.jsx(sy, { size: 14 }), A ? "\u6536\u8D77\u753B\u9762" : S, A ? s.jsx(my, { size: 13 }) : s.jsx(gy, { size: 13 })] }), C === "error" && s.jsx("button", { type: "button", className: "camera-retry", onClick: () => {
+  return s.jsxs(s.Fragment, { children: [s.jsx("span", { className: "hand-cursor", ref: z, "aria-hidden": "true" }), s.jsxs("aside", { className: "hand-preview", "aria-label": "\u624B\u52BF\u6444\u50CF\u5934", children: [s.jsxs("div", { className: "camera-feed", hidden: !A, children: [s.jsx("video", { ref: O, muted: true, autoPlay: true, playsInline: true }), s.jsx("canvas", { ref: o }), s.jsx("span", { className: "camera-message " + C, children: S })] }), s.jsxs("button", { type: "button", className: "camera-toggle", onClick: () => M((R) => !R), "aria-expanded": A, children: [s.jsx(sy, { size: 14 }), A ? "\u6536\u8D77\u753B\u9762" : "\u5C55\u5F00\u753B\u9762", A ? s.jsx(my, { size: 13 }) : s.jsx(gy, { size: 13 })] }), C === "error" && s.jsx("button", { type: "button", className: "camera-retry", onClick: () => {
     D2("loading"), j((R) => R + 1);
   }, children: "\u91CD\u8BD5" })] })] });
 }
@@ -23506,10 +23506,10 @@ var init_index_Cg_oghAg = __esm({
     wc2 = { x: 0.5, y: 0.5, present: false, gesture: "idle" };
     A1 = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]];
     cg = 700;
-    x1 = { fist: 120, pinch: 60, open: 60, hover: 90 };
+    x1 = { fist: 100, pinch: 45, open: 45, hover: 65 };
     M1 = { pinch: 60, fist: 60, open: 0, hover: 0 };
-    ig2 = 0.52;
-    fg = 0.74;
+    ig2 = 0.62;
+    fg = 0.82;
     sg2 = 0.03;
     rg = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]];
     dg = /MicroMessenger|QQ\/|Weibo|AlipayClient/i.test(navigator.userAgent);
